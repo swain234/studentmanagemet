@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SRMS | Admin Dashboard</title>
+
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+<!-- Custom CSS -->
+<style>
+/* Sidebar styles */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background-color: #343a40;
+    padding-top: 20px;
+    overflow-y: auto;
+}
+
+.sidebar .profile {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sidebar .profile img {
+    width: 80px;
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.sidebar .profile h6 {
+    color: #ffffff; /* changed to white */
+    margin: 0;
+    font-weight: bold;
+}
+
+.sidebar .profile p {
+    color: #ffffff; /* changed to white */
+    margin: 0;
+    font-size: 14px;
+}
+
+.sidebar ul.menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul.menu li {
+    padding: 10px 20px;
+    color: #fff;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar ul.menu li span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar ul.menu li:hover {
+    background-color: #495057;
+    border-radius: 5px;
+}
+
+.sidebar ul.menu .submenu {
+    display: none;
+    list-style: none;
+    padding-left: 20px;
+}
+
+.sidebar ul.menu .submenu li {
+    padding: 8px 0;
+}
+
+/* Main content */
+.main {
+    margin-left: 260px;
+    padding: 20px;
+}
+
+/* Stat cards */
+.stat-card {
+    padding: 20px;
+    color: #fff;
+    border-radius: 8px;
+    text-align: center;
+}
+.stat-card h3 {
+    font-size: 2rem;
+}
+.stat-card p {
+    font-size: 1.1rem;
+    margin: 0;
+}
+</style>
+
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<div class="sidebar">
+
+    <div class="profile">
+        <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png">
+        <h6>Admin</h6>
+        <p>Administrator</p>
+    </div>
+
+    <ul class="menu">
+
+        <!-- Student Management -->
+        <li onclick="toggleMenu('student')">
+            <span><i class="bi bi-people"></i> Student Management</span>
+            <i class="bi bi-chevron-down"></i>
+        </li>
+        <ul class="submenu" id="student">
+            <li><a href="{{ url_for('add_student') }}" class="text-decoration-none">Add Student</a></li>
+            <li><a href="{{ url_for('view_students') }}" class="text-decoration-none">View Students</a></li>
+        </ul>
+
+        <!-- Teacher Management -->
+        <li onclick="toggleMenu('teacher')">
+            <span><i class="bi bi-person-badge"></i> Teacher Management</span>
+            <i class="bi bi-chevron-down"></i>
+        </li>
+     <ul class="submenu" id="teacher">
+    <li>
+        <a href="{{ url_for('add_teacher') }}" class="text-decoration-none">
+            Add Teacher
+        </a>
+    </li>
+    <li>
+        <a href="{{ url_for('view_teachers') }}" class="text-decoration-none">
+            View Teachers
+        </a>
+    </li>
+</ul>
+
+        <!-- Class Management -->
+        <li onclick="toggleMenu('class')">
+            <span><i class="bi bi-building"></i> Class Management</span>
+            <i class="bi bi-chevron-down"></i>
+        </li>
+        <ul class="submenu" id="class">
+            <li><a href="#" class="text-decoration-none">Add Class</a></li>
+            <li><a href="#" class="text-decoration-none">View Classes</a></li>
+        </ul>
+
+        <!-- Subject Management -->
+        <li onclick="toggleMenu('subject')">
+            <span><i class="bi bi-book"></i> Subject Management</span>
+            <i class="bi bi-chevron-down"></i>
+        </li>
+        <ul class="submenu" id="subject">
+    <li>
+        <a href="{{ url_for('add_subject') }}" class="text-decoration-none">
+            Add Subject
+        </a>
+    </li>
+    <li>
+        <a href="{{ url_for('view_subjects') }}" class="text-decoration-none">
+            View Subjects
+        </a>
+    </li>
+</ul>
+
+
+        <!-- Notices -->
+        <li onclick="toggleMenu('notice')">
+            <span><i class="bi bi-bell"></i> Notice Board</span>
+            <i class="bi bi-chevron-down"></i>
+        </li>
+        <ul class="submenu" id="notice">
+    <li><a href="{{ url_for('add_notice') }}">Add Notice</a></li>
+    <li><a href="{{ url_for('view_notices') }}">View Notices</a></li>
+</ul>
+
+
+        <!-- Logout -->
+        <li onclick="logout()">
+            <span><i class="bi bi-box-arrow-right"></i> Logout</span>
+        </li>
+
+    </ul>
+</div>
+
+<!-- ================= MAIN CONTENT ================= -->
+<div class="main">
+
+    <h4 class="mb-4">Welcome Admin</h4>
+
+    <!-- STAT BOXES -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-3">
+            <div class="stat-card bg-primary">
+                <h3>{{ total_students }}</h3>
+                <p>Total Students</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card bg-success">
+                <h3>{{ total_teachers }}</h3>
+                <p>Total Teachers</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card bg-warning">
+                <h3>{{ total_classes }}</h3>
+                <p>Total Classes</p>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card bg-danger">
+                <h3>{{ total_subjects }}</h3>
+                <p>Total Subjects</p>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+        <i class="bi bi-bell"></i> Recent Notices
+    </div>
+    <ul class="list-group list-group-flush">
+        {% for n in recent_notices %}
+            <li class="list-group-item">
+                📢 <strong>{{ n.title }}</strong><br>
+                <small class="text-muted">{{ n.created_at }}</small>
+            </li>
+        {% endfor %}
+    </ul>
+</div>
+
+
+</div>
+
+<script>
+let openMenu = null;
+
+function toggleMenu(id){
+    const menu = document.getElementById(id);
+    if(openMenu && openMenu !== menu){
+        openMenu.style.display = "none";
+    }
+    menu.style.display = (menu.style.display === "block") ? "none" : "block";
+    openMenu = menu.style.display === "block" ? menu : null;
+}
+
+function logout(){
+    window.location.href = "{{ url_for('admin_logout') }}";
+}
+</script>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

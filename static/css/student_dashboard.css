@@ -1,0 +1,114 @@
+body {
+    background: #f4f6f9;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #343a40;
+    color: white;
+    position: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.3s;
+}
+.sidebar.collapsed {
+    width: 60px;
+}
+.sidebar .profile {
+    text-align: center;
+    padding: 20px;
+}
+.sidebar .profile img {
+    width: 70px;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+.sidebar.collapsed .profile img {
+    width: 40px;
+}
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.sidebar ul li {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+}
+.sidebar ul li .menu-text {
+    display: flex;
+    align-items: center;
+}
+.sidebar ul li .menu-text i {
+    margin-right: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+.sidebar ul li:hover,
+.sidebar ul li.active {
+    background: #495057;
+}
+.sidebar.collapsed ul li span {
+    display: none;
+}
+.submenu {
+    list-style: none;
+    padding-left: 20px;
+    display: none;
+    flex-direction: column;
+}
+.submenu li {
+    padding: 8px 20px;
+    background: #3e444a;
+    display: flex;
+    align-items: center;
+}
+.submenu li i {
+    margin-right: 10px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Sidebar toggle */
+.sidebar-toggle {
+    padding: 10px;
+    text-align: center;
+    background: #2c3035;
+    cursor: pointer;
+}
+
+/* Main content */
+.main {
+    margin-left: 250px;
+    padding: 20px;
+    transition: all 0.3s;
+}
+.main.collapsed {
+    margin-left: 60px;
+}
+
+/* Stat Cards */
+.stat-card {
+    padding: 20px;
+    border-radius: 15px;
+    color: white;
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,.15);
+}
+.blue {background: #0d6efd;}
+.green {background: #198754;}
+.yellow {background: #ffc107; color: black;}
+.orange {background: #fd7e14;}
+
+.stat-card i {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
